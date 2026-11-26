@@ -2,28 +2,57 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { extractLogosFromUrl, closeBrowser } from './extractor.js';
 import { SecurityError } from './security.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../../client/dist');
 
 const PORT = Number(process.env.PORT) || 4000;
 const REQUEST_TIMEOUT_MS = 35000;
 
 const app = express();
 
+// Trust reverse proxy (Render, Railway, Fly.io, etc.) for accurate rate-limit IPs
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        connectSrc: ["'self'"],
+      },
+    },
   })
 );
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+  ...(process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map((s) => s.trim()) : []),
+];
+
 app.use(
   cors({
-    origin: [
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'http://localhost:4173',
-      'http://127.0.0.1:4173',
-    ],
+    origin(origin, callback) {
+      // Allow same-origin requests (no Origin header) and explicitly allowed dev/prod origins
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     methods: ['GET', 'POST'],
   })
 );
@@ -102,7 +131,16 @@ app.post('/api/extract-logo', extractLimiter, async (req, res) => {
   }
 });
 
-const server = app.listen(PORT, () => {
+// Serve built React frontend in production (single-container deployment)
+if (fs.existsSync(CLIENT_DIST_DIR)) {
+  app.use(express.static(CLIENT_DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    return res.sendFile(path.join(CLIENT_DIST_DIR, 'index.html'));
+  });
+}
+
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`[white-label-server] Running on http://localhost:${PORT}`);
 });
 

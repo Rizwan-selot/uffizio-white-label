@@ -64,6 +64,21 @@ npm run dev:client
 
 Open **http://localhost:5173** in your browser.
 
+## Deploying Live (Render or Railway — Single URL)
+
+This repository includes a production `Dockerfile` and `render.yaml` that build the React frontend and serve both the UI and the Express + Playwright + Sharp backend from a single container.
+
+### Deploy on Render (Free Tier Available)
+1. Go to [https://dashboard.render.com](https://dashboard.render.com) → **New +** → **Blueprint** (or **Web Service**).
+2. Connect your GitHub repository (`Rizwan-selot/uffizio-white-label`).
+3. Render automatically detects `render.yaml` / `Dockerfile` → click **Apply / Create Web Service**.
+4. Once built, share the live `https://uffizio-white-label.onrender.com` URL.
+
+### Deploy on Railway
+1. Go to [https://railway.app](https://railway.app) → **New Project** → **Deploy from GitHub repo**.
+2. Select `Rizwan-selot/uffizio-white-label`. Railway automatically detects the `Dockerfile`.
+3. Under **Settings → Networking**, click **Generate Domain** to get your shareable HTTPS URL.
+
 ## Adding New Product Templates
 
 1. Create a new component in `client/src/templates/YourTemplate.jsx` and place `<LogoSlot logo={logo} ... />` in the designated branding area(s).
