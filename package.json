@@ -1,0 +1,14 @@
+{
+  "name": "white-label-preview-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dynamic White-Label Preview Generator with Playwright + Cheerio + Sharp logo extraction and Uffizio Web Design UI",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:browsers": "npm --prefix server run install:browsers",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "start:server": "npm --prefix server start"
+  }
+}

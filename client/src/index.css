@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Uffizio Web Design System — Official CSS Custom Properties */
+:root {
+  --running-color: #2e972e;
+  --idle-color: #dbb239;
+  --stop-color: #ff4545;
+  --inactive-color: #3535ff;
+  --headerButtonBackgroundColor: #4d77e4;
+
+  --sb-rail-bg: #07163d;
+  --sb-primary: #234292;
+  --sb-primary-modal: #234192;
+  --sb-primary-hover: #1d3678;
+  --sb-cobalt: #1542b7;
+  --sb-ribbon: #1761D1;
+
+  --sb-surface: #FFFFFF;
+  --sb-surface-muted: #f5f5f5;
+  --sb-canvas-frame: #eceef2;
+  --sb-table-header: #E0E0E3;
+  --sb-table-sub-header: #E6E6E6;
+  --sb-header-border-right: #abadb7;
+  --sb-header-border-bottom: #ACACAC;
+  --sb-cell-border: #dddddd;
+  --sb-input-border: #cccccc;
+  --sb-card-border: #e5e5e5;
+  --sb-divider: #eeeeee;
+  --sb-panel-divider: #e8eaed;
+  --sb-drawer-row-border: #f1f1f1;
+
+  --sb-font-family: "Open Sans", "Open-Sans", sans-serif;
+  --sb-text-black: #000000;
+  --sb-text-header: #111111;
+  --sb-text-dark: #222222;
+  --sb-text-secondary: #4A4A4A;
+  --sb-text-muted: #8A8A8A;
+  --sb-text-subtle: #adadad;
+
+  --sb-running-pill: #76bf2c;
+  --sb-trip-status-green: #27AE60;
+  --sb-visited-pin: #329500;
+  --sb-upcoming-amber: #ce9a00;
+  --sb-upcoming-pin: #DB8B00;
+  --sb-partial-pin: #ff7518;
+  --sb-missed-pin: #FF0000;
+  --sb-na-pin: #2D99FF;
+  --sb-est-blue: #009AF0;
+
+  --sb-shadow-panel: rgba(0, 0, 0, 0.3) 0px 2px 4px;
+  --sb-shadow-tooltip: 0 2px 10px rgba(0, 0, 0, 0.2);
+  --sb-shadow-popup: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+  --sb-shadow-card: 0px 1px 2px #d2d2d2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sb-font-family);
+  background-color: var(--sb-canvas-frame);
+  color: var(--sb-text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Checkerboard preview surface for transparent PNG/SVG logos */
+.logo-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #ededed 25%, transparent 25%),
+    linear-gradient(-45deg, #ededed 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ededed 75%),
+    linear-gradient(-45deg, transparent 75%, #ededed 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0px;
+}
+
+/* Subtle Uffizio 9px vertical scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c5cf;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa0ad;
+}
